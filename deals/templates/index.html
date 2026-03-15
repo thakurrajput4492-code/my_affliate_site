@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pahadi Aman Deals</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f2f5; margin: 0; padding: 20px; }
+        .header { text-align: center; padding: 20px; background: #232f3e; color: white; margin-bottom: 30px; border-radius: 8px; }
+        .container { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; }
+        .product-card { background: white; border-radius: 10px; padding: 15px; width: 220px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); text-align: center; transition: 0.3s; }
+        .product-card:hover { transform: translateY(-5px); }
+        .price { color: #B12704; font-size: 1.4rem; font-weight: bold; margin: 10px 0; }
+        .old-price { color: #565959; text-decoration: line-through; font-size: 0.9rem; }
+        .btn { background: #FFD814; border: none; border-radius: 20px; color: #0f1111; padding: 10px 20px; text-decoration: none; display: inline-block; font-weight: bold; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🚀 Pahadi Aman Loot Deals</h1>
+        <p>Sabse sasti deals yahan milti hain!</p>
+        <form action="" method="GET" style="margin-top: 15px; text-align: center;">
+    <input type="text" name="search" placeholder="Product dhoondo..." 
+           style="padding: 10px; width: 60%; border-radius: 20px; border: 1px solid #ddd; outline: none;">
+    <button type="submit" 
+            style="padding: 10px 20px; border-radius: 20px; border: none; background: #FFD814; font-weight: bold; cursor: pointer; margin-left: 5px;">
+        Search
+    </button>
+</form>
+    </div>
+    <div class="container">
+        {% for p in products %}
+        <div class="product-card">
+            <img src="{{ p.image_url }}" alt="{{ p.name }}" style="width: 100%; height: 180px; object-fit: contain; margin-bottom: 10px;">
+            <h3>{{ p.name }}</h3>
+            <p class="old-price">MRP: ₹{{ p.original_price }}</p>
+            <p class="price">Ab sirf: ₹{{ p.current_price }}</p>
+            <p style="color: #CC0C39; font-weight: bold; margin: 5px 0;">
+    {{ p.discount_percentage }}% OFF 🔥
+</p>
+            <a href="{{ p.affiliate_link }}" target="_blank" class="btn">Grab Deal</a>
+        </div>
+        {% empty %}
+        <div style="text-align: center; width: 100%;">
+            <p>Bhai, abhi koi deal nahi hai. Admin panel mein ja kar add karo!</p>
+        </div>
+        {% endfor %}
+    </div>
+</body>
+</html>
